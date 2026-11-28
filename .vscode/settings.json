@@ -1,0 +1,7 @@
+{
+    "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
+        "build/windows/x64/flutter_breaking.slnx"
+    ],
+    "cmake.ignoreCMakeListsMissing": true,
+    "a-file-icon-vscode.arrowTheme": "triangle"
+}
