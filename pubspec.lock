@@ -437,6 +437,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
+  gap:
+    dependency: "direct main"
+    description:
+      name: gap
+      sha256: "8121f86cae92bd6595665bb492ba01ee9e07e772a2f33594fd490ae066e9fbdd"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.1"
   get_it:
     dependency: "direct main"
     description:
