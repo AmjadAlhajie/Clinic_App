@@ -2,7 +2,7 @@ flutter_native_splash:
 
   #! FOR ALL PLATFORM, except Android 12+:
   color: "#ffffff"
-  image:  "assets/images/splash.png"
+  image:  "assets/images/iOS_and_android_below_12.png"
   #! ANDROID 12+ configuration:
   android_12:
     
