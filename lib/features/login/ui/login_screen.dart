@@ -1,16 +1,87 @@
+import 'package:clinic_management/core/helpers/spacing.dart';
+import 'package:clinic_management/core/theming/styles.dart';
+import 'package:clinic_management/core/widgets/app_text_button.dart';
+import 'package:clinic_management/core/widgets/app_text_form_field.dart';
+import 'package:clinic_management/features/login/ui/widgets/already_have_account_text.dart';
+import 'package:clinic_management/features/login/ui/widgets/terms_and_conditions_text.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final formKey = GlobalKey<FormState>();
+  bool isObsecureText = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Login Screen"),
-      ),
-      body: Center(
-        child: Text("This is the login screen"),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 30.h),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Welcome Back", style: TextStyles.font24BlueBold),
+                verticalSpace(8),
+                Text(
+                  "We're excited to have you back,acn't wait to see what you've been up to since your last logged in.",
+                  style: TextStyles.font13GrayRegular,
+                ),
+                verticalSpace(36),
+                Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      const AppTextFormField(hintText: "Email"),
+                      verticalSpace(18),
+                      AppTextFormField(
+                        hintText: 'Password',
+                        isObscureText: isObsecureText,
+                        suffixIcon: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              isObsecureText = !isObsecureText;
+                            });
+                          },
+                          child: Icon(
+                            isObsecureText
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                          ),
+                        ),
+                      ),
+                      verticalSpace(24),
+                      Align(
+                        alignment: AlignmentGeometry.centerEnd,
+                        child: Text(
+                          'Forgot Password?',
+                          style: TextStyles.font13BlueRegular,
+                        ),
+                      ),
+                      verticalSpace(40),
+                      AppTextButton(
+                        buttonText: 'Login',
+                        textStyle: TextStyles.font16WhiteSemiBold,
+                        onPressed: () {},
+                      ),
+                      verticalSpace(16),
+                      TermsAndConditionsText(),
+                      verticalSpace(60),
+                      AlreadyHaveAccountText(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
